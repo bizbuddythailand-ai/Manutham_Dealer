@@ -84,6 +84,34 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
 .sec::after{content:"";flex:1;height:1px;background:var(--line)}
 
 /* stat tiles */
+/* ปฏิทินงาน (แท็บ 1) */
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px 8px 8px;margin-top:4px}
+.cal-h{display:flex;align-items:center;gap:6px;padding:0 4px 8px}
+.cal-h b{flex:1;font-size:calc(18px * var(--fz));color:var(--navy)}
+.cal-nav{border:0;background:var(--chip);color:var(--navy);border-radius:12px;min-width:44px;min-height:44px;font-size:22px;font-weight:800;line-height:1}
+.cal-today{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;min-height:40px;padding:0 10px;font-weight:700;font-size:calc(14px * var(--fz))}
+.cal-wk,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-wk span{text-align:center;font-size:calc(13px * var(--fz));color:var(--muted);font-weight:700;padding-bottom:2px}
+.cd{border:0;background:var(--field);border-radius:10px;min-height:54px;padding:4px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.cd b{font-size:calc(15px * var(--fz));font-weight:700;line-height:1.2}
+.cd.out{background:transparent;color:#b3bac0}
+.cd.today b{background:var(--navy);color:#fff;border-radius:999px;min-width:26px;padding:0 4px}
+.cd.has{background:#fff;box-shadow:inset 0 0 0 1.5px var(--mist)}
+.cd.sel{box-shadow:inset 0 0 0 2.5px var(--orange);background:#fff8f2}
+.cd .dots{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;max-width:100%}
+.cd .dots i{width:8px;height:8px;border-radius:50%;display:block}
+.cd .more{font-size:11px;font-weight:800;color:var(--navy);line-height:1}
+.cal-lg{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;font-size:calc(13px * var(--fz));color:var(--slate);padding-top:8px}
+.cal-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.dayp{margin-top:12px}
+.dayp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;color:var(--navy);padding:2px 2px 8px}
+.dayp-h button{border:0;background:var(--chip);border-radius:10px;min-height:40px;padding:0 12px;font-weight:700;color:var(--slate)}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--chip);border-radius:16px;padding:5px;margin:18px 0 12px;position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:20}
+.seg3 button{border:0;background:transparent;border-radius:12px;min-height:52px;font-weight:700;font-size:calc(14px * var(--fz));line-height:1.15;color:var(--slate);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg3 button b{font-size:calc(18px * var(--fz))}
+.seg3 button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(15,30,44,.14)}
+.seg3 button[data-l="doing"][aria-pressed="true"]{color:var(--doing-ink)} .seg3 button[data-l="done"][aria-pressed="true"]{color:var(--ok)}
+.field2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{border:0;border-radius:16px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .stat b{font-size:calc(28px * var(--fz));line-height:1.1;font-weight:800}
@@ -140,6 +168,18 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
 .ibar .cnt small{display:block;color:var(--muted);font-size:calc(12.5px * var(--fz))}
 .ibar .bar{max-width:620px;margin:8px auto 0;height:6px;background:#eef1f4}
 .ibar .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .35s}
+/* milestone 12 ขั้น: เขียว = เสร็จ · ส้มทึบ = ขั้นปัจจุบัน · ขอบส้ม = ติ๊กแล้วแต่ยังไม่มีรูป · เทา = ยังไม่ถึง */
+.ms-wrap{max-width:620px;margin:10px auto 0;padding:0 10px}
+.ms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr)}
+.ms li{display:flex;justify-content:center;position:relative}
+.ms li+li::before{content:"";position:absolute;top:50%;right:50%;width:100%;height:3px;margin-top:-1.5px;background:#dde3e9;transition:background .3s}
+.ms li.line::before{background:var(--ok)}
+.ms button{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;border:2px solid #cfd7df;background:#fff;color:var(--muted);font-size:11.5px;font-weight:800;padding:0;display:flex;align-items:center;justify-content:center;line-height:1}
+.ms li.ok button{background:var(--ok);border-color:var(--ok);color:#fff}
+.ms li.half button{border-color:var(--orange);color:var(--doing-ink);background:var(--doing-bg)}
+.ms li.cur button{width:30px;height:30px;margin:-3px 0;background:var(--orange);border-color:var(--orange);color:#fff;font-size:13px;box-shadow:0 0 0 4px rgba(254,115,13,.22)}
+.ms-ph{display:grid;grid-template-columns:repeat(12,1fr);margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.2}
+.ms-ph span{border-top:2px solid var(--line);padding-top:3px;margin:0 3px}
 .sync-line{max-width:620px;margin:0 auto;padding:0 14px 8px;font-size:calc(14px * var(--fz));font-weight:600;color:var(--muted)}
 .sync-line.ok{color:var(--ok)} .sync-line.warn{color:#b03a2e} .sync-line:empty{display:none}
 .now-line{max-width:620px;margin:0 auto;padding:6px 14px 8px;font-size:calc(15px * var(--fz));font-weight:700;color:var(--doing-ink)}
@@ -359,7 +399,7 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
    CONFIG.API_URL ว่าง = โหมดตัวอย่าง (บัญชี / งานจำลองในเครื่อง)
    ใส่ URL Apps Script ของระบบช่าง (/exec) = ใช้บัญชีและงานจริง
    ===================================================================== */
-const CONFIG = { API_URL: '', VERSION: 'TECH-1.1', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxJs-GFf2EZJCW5Y7XaXJrU4HgC8p2aL4nygBillco2cbhgUpPsWW6K5_vLhRGf7W6jvg/exec', VERSION: 'TECH-1.4', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
 
 /* ---------- SOP + วิดีโอ (ตาราง SOP_Steps / SOP_Step_Media) ---------- */
 const SOP = { SOP_ID: 'SOP-HYDROPOD', SOP_Version: '1.1' };
@@ -370,7 +410,7 @@ const STEPS = [
   {n:4,  phase:'day', title:'ทักทายลูกค้า', desc:'สวัสดี แนะนำตัว', img:''},
   {n:5,  phase:'day', title:'ให้ลูกค้าพาไปที่พื้นที่', desc:'ดูจุดที่จะตั้งบ่อ', img:''},
   {n:6,  phase:'day', title:'ปักศูนย์กลาง และตีวง', photo:true, desc:'กำหนดจุดตั้งบ่อ', shot:'ให้เห็นหมุดกลางและเส้นวง', img:''},
-  {n:7,  phase:'day', title:'ประกอบบ่อ (แผ่น)', photo:true, desc:'ประกอบตามภาพ <strong>1 → 2 → 3 → 4</strong>', shot:'ให้เห็นผนังบ่อที่ประกอบครบรอบ', imgs:['','','','']},
+  {n:7,  phase:'day', title:'ประกอบบ่อ (แผ่น)', photo:true, desc:'ประกอบแผ่นตามลำดับ <strong>1 → 2 → 3 → 4</strong>', shot:'ให้เห็นผนังบ่อที่ประกอบครบรอบ', imgs:['','','','']},
   {n:8,  phase:'day', title:'ใส่น็อต', photo:true, desc:'<strong>หัวน็อตอยู่ในบ่อ</strong> · ปลายแหลมชี้ออกด้านนอก', shot:'ถ่ายด้านในบ่อ ให้เห็นหัวน็อต', img:''},
   {n:9,  phase:'day', title:'ปู Geo Hextile', photo:true, desc:'ปูรองพื้นบ่อ', shot:'ให้เห็น Geo Hextile ทั้งพื้น', img:''},
   {n:10, phase:'day', title:'ตัดขอบ', photo:true, desc:'เอาขอบมาไว้ที่น็อต', shot:'ให้เห็นขอบที่เก็บไว้ที่น็อต', img:''},
@@ -378,7 +418,7 @@ const STEPS = [
   {n:12, phase:'day', title:'จับจีบ ให้ผ้าเข้ามุม', photo:true, desc:'จับจีบ แล้วทำให้ผ้าปูบ่อเข้ามุม', shot:'ให้เห็นจีบและมุมผ้า', img:''}
 ];
 const PHASES = {pre:'ก่อนวันติดตั้ง', day:'วันติดตั้ง'};
-const VIDEOS = [
+const VIDEOS_OFF = [
   {step:7,  id:'1fyW7zJYwwHg-3riLByHfvl9O59jyd4oI', cap:'ยกแผ่นต่อกันทีละแผ่น', sec:16},
   {step:7,  id:'16B1YT-wLGbOriSf9GwzkkpryZ8zHN7wA', cap:'จัดรอยต่อแผ่นให้ตรง', sec:17},
   {step:7,  id:'1Kg6AD09io1ZSGKqeOi8pwnzC1Zc7rejF', cap:'ต่อแผ่นจากด้านนอก', sec:7},
@@ -398,6 +438,7 @@ const VIDEOS = [
   {step:12, id:'1_OWGX6VYmZc-LIFr6qwsCe_VrgnmrCPe', cap:'เตรียมท่อจับขอบ', sec:10},
   {step:0,  id:'1s3OI0MoBrwRR4Ppp0a-a1ClrDyENUDl2', cap:'บ่อที่ติดตั้งเสร็จ', sec:10}
 ];
+const VIDEOS = [];   /* รอบนี้ไม่แนบวิดีโอ (เก็บรายการไว้ใน VIDEOS_OFF) */
 const vidsOf = n => VIDEOS.filter(v => v.step === n);
 
 /* ---------- utils ---------- */
@@ -577,7 +618,7 @@ const DEMO = !CONFIG.API_URL;
 /* =====================================================================
    สถานะแอป
    ===================================================================== */
-const S = { token:null, tech:null, jobs:[], tab:'jobs', filter:null, openJob:null, summ:new Map(), remote:[] };
+const S = { token:null, tech:null, jobs:[], tab:'jobs', filter:null, openJob:null, summ:new Map(), remote:[], cal:null, calSel:null, jl:'all' };
 const remoteOf = jobId => { const l = S.remote.filter(x => x.Job_ID === jobId); return l.find(x => x.Status === 'signed') || l.sort((a, b) => String(b.Inspection_No).localeCompare(String(a.Inspection_No)))[0] || null; };
 
 /* สรุปความคืบหน้าของแต่ละงาน (จากใบตรวจในเครื่อง + สถานะ Install_Jobs) */
@@ -672,6 +713,7 @@ async function afterLogin(fresh){
   if (DEMO && fresh) await seedDemo();
   await loadJobs();
   S.openJob = (await DB.get('openJob:' + S.tech.Tech_ID)) || null;
+  S.cal = null; S.jl = 'all'; S.calSel = calMap(visibleJobs()).has(todayYmd()) ? todayYmd() : null;
   setTab('jobs');
   queuePendingAll();
 }
@@ -724,28 +766,79 @@ function jobCard(j, mode){
     </div>` : ''}
   </article>`;
 }
-function renderJobs(){
-  const js = visibleJobs(), cnt = {todo:0, doing:0, done:0}; js.forEach(j => cnt[jobState(j)]++);
-  const sorted = js.slice().sort((a, b) => String(a.Appt_Date || '9999').localeCompare(String(b.Appt_Date || '9999')));
-  const groups = [
-    ['วันนี้', sorted.filter(j => dayDiff(j.Appt_Date) === 0)],
+/* งาน 1 งาน ลงปฏิทินตั้งแต่วันนัด ต่อเนื่องตามจำนวนวันทำงาน (Est_Days) · 1 วันมีได้หลายงาน */
+function calMap(js){
+  const m = new Map();
+  js.forEach(j => { const d = parseYmd(j.Appt_Date); if (!d) return;
+    const n = Math.max(1, Math.min(31, Math.round(Number(j.Est_Days) || 1)));
+    for (let i = 0; i < n; i++) { const x = new Date(d); x.setDate(d.getDate() + i); const k = ymd(x); if (!m.has(k)) m.set(k, []); m.get(k).push(j); } });
+  return m;
+}
+function calHTML(map){
+  if (!S.cal) { const t = new Date(); S.cal = {y:t.getFullYear(), m:t.getMonth()}; }
+  const {y, m} = S.cal, first = new Date(y, m, 1), start = new Date(y, m, 1 - first.getDay()), today = todayYmd();
+  let cells = '';
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    if (i >= 35 && d.getMonth() !== m) break;
+    const k = ymd(d), list = map.get(k) || [], out = d.getMonth() !== m;
+    const dots = list.slice(0, 3).map(j => `<i style="background:${STATE_COLOR[jobState(j)]}"></i>`).join('');
+    cells += `<button type="button" class="cd${out ? ' out' : ''}${k === today ? ' today' : ''}${list.length ? ' has' : ''}${S.calSel === k ? ' sel' : ''}" data-day="${k}" aria-label="${d.getDate()} ${TH_MO[d.getMonth()]}${list.length ? ' · ' + list.length + ' งาน' : ''}">
+      <b>${d.getDate()}</b>${list.length ? `<span class="dots">${dots}</span>${list.length > 3 ? `<span class="more">+${list.length - 3}</span>` : ''}` : ''}</button>`;
+  }
+  return `<section class="cal" aria-label="ปฏิทินงาน">
+    <div class="cal-h"><button class="cal-nav" type="button" data-cal="-1" aria-label="เดือนก่อน">‹</button>
+      <b>${first.toLocaleDateString('th-TH', {month:'long', year:'numeric'})}</b>
+      <button class="cal-today" type="button" data-cal="0">วันนี้</button>
+      <button class="cal-nav" type="button" data-cal="1" aria-label="เดือนถัดไป">›</button></div>
+    <div class="cal-wk">${['อา','จ','อ','พ','พฤ','ศ','ส'].map(x => `<span>${x}</span>`).join('')}</div>
+    <div class="cal-g">${cells}</div>
+    <div class="cal-lg"><span><i style="background:var(--todo)"></i>ยังไม่ได้ทำ</span><span><i style="background:var(--doing)"></i>กำลังทำ</span><span><i style="background:var(--ok)"></i>เสร็จแล้ว</span></div>
+  </section>`;
+}
+const byAppt = (a, b) => String(a.Appt_Date || '9999').localeCompare(String(b.Appt_Date || '9999'));
+function listHTML(js){
+  const l = S.jl;
+  if (l === 'doing') { const x = js.filter(j => jobState(j) === 'doing').sort(byAppt); return x.length ? x.map(j => jobCard(j, 'all')).join('') : `<div class="empty card"><b>ไม่มีงานที่กำลังดำเนินการ</b>งานที่เริ่มติ๊ก SOP แล้วจะขึ้นที่นี่</div>`; }
+  if (l === 'done') { const x = js.filter(j => jobState(j) === 'done').sort((a, b) => byAppt(b, a)); return x.length ? x.map(j => jobCard(j, 'all')).join('') : `<div class="empty card"><b>ยังไม่มีงานที่เสร็จสิ้น</b>ลูกค้าเซ็นรับงานแล้วจะขึ้นที่นี่</div>`; }
+  if (!js.length) return `<div class="empty card"><b>ยังไม่มีงาน</b>เมื่อออฟฟิศจัดคิวให้ งานจะขึ้นที่นี่</div>`;
+  const sorted = js.slice().sort(byAppt);
+  return [['วันนี้', sorted.filter(j => dayDiff(j.Appt_Date) === 0)],
     ['กำลังจะถึง', sorted.filter(j => dayDiff(j.Appt_Date) > 0)],
     ['ยังไม่มีวันนัด', sorted.filter(j => !j.Appt_Date)],
-    ['ผ่านมาแล้ว', sorted.filter(j => dayDiff(j.Appt_Date) < 0).reverse()]
-  ];
-  const d = new Date();
+    ['ผ่านมาแล้ว', sorted.filter(j => dayDiff(j.Appt_Date) < 0).reverse()]]
+    .filter(g => g[1].length).map(([t, x]) => `<div class="sec">${t} · ${x.length}</div>${x.map(j => jobCard(j, 'all')).join('')}`).join('');
+}
+function renderJobs(){
+  const js = visibleJobs(), map = calMap(js), cnt = {todo:0, doing:0, done:0}; js.forEach(j => cnt[jobState(j)]++);
+  const d = new Date(), sel = S.calSel, dayJobs = sel ? (map.get(sel) || []) : [];
   $('#vJobs').innerHTML = `
     <h1 class="pg">สวัสดี ${esc(S.tech.Display_Name || S.tech.Username)}</h1>
     <p class="pg-sub">${d.toLocaleDateString('th-TH', {weekday:'long', day:'numeric', month:'long', year:'numeric'})} · งานของคุณ ${js.length} งาน</p>
-    <div class="stats">
-      <button class="stat st-doing" type="button" data-filter="doing"><b>${cnt.doing}</b><span>กำลังทำ</span></button>
-      <button class="stat st-todo" type="button" data-filter="todo"><b>${cnt.todo}</b><span>ยังไม่ได้ทำ</span></button>
-      <button class="stat st-done" type="button" data-filter="done"><b>${cnt.done}</b><span>เสร็จแล้ว</span></button>
+    ${calHTML(map)}
+    ${sel ? `<section class="dayp" id="dayPanel"><div class="dayp-h"><span>${esc(fmtDay(sel))} · ${dayJobs.length ? dayJobs.length + ' งาน' : 'ไม่มีงาน'}</span><button type="button" id="dayClose">ปิด</button></div>
+      ${dayJobs.map(j => jobCard(j, 'all')).join('')}</section>` : ''}
+    <div class="seg3" role="group" aria-label="รายการงาน">
+      <button type="button" data-l="all" aria-pressed="${S.jl === 'all'}"><b>${js.length}</b>ทั้งหมด</button>
+      <button type="button" data-l="doing" aria-pressed="${S.jl === 'doing'}"><b>${cnt.doing}</b>กำลังดำเนินการ</button>
+      <button type="button" data-l="done" aria-pressed="${S.jl === 'done'}"><b>${cnt.done}</b>เสร็จสิ้น</button>
     </div>
-    ${js.length ? groups.filter(g => g[1].length).map(([t, l]) => `<div class="sec">${t} · ${l.length}</div>${l.map(j => jobCard(j, 'all')).join('')}`).join('')
-      : `<div class="empty card" style="margin-top:16px"><b>ยังไม่มีงาน</b>เมื่อออฟฟิศจัดคิวให้ งานจะขึ้นที่นี่</div>`}
+    <div id="jobList">${listHTML(js)}</div>
     <p class="ver">ดึงข้อมูลล่าสุด ${fmtTime(Date.now())} · <button type="button" id="reload" style="border:0;background:none;color:var(--navy);font-weight:700;text-decoration:underline">โหลดใหม่</button></p>`;
   $('#reload').onclick = async () => { await loadJobs(); renderJobs(); toast('อัปเดตงานแล้ว'); };
+  $('#vJobs').querySelectorAll('[data-cal]').forEach(b => b.onclick = () => {
+    const v = +b.dataset.cal, t = new Date();
+    if (!v) { S.cal = {y:t.getFullYear(), m:t.getMonth()}; S.calSel = todayYmd(); }
+    else { const x = new Date(S.cal.y, S.cal.m + v, 1); S.cal = {y:x.getFullYear(), m:x.getMonth()}; }
+    renderJobs();
+  });
+  $('#vJobs').querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
+    const k = b.dataset.day, x = parseYmd(k); S.calSel = S.calSel === k ? null : k;
+    if (x.getMonth() !== S.cal.m) S.cal = {y:x.getFullYear(), m:x.getMonth()};
+    renderJobs(); const p = $('#dayPanel'); if (p) p.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  const dc = $('#dayClose'); if (dc) dc.onclick = () => { S.calSel = null; renderJobs(); };
+  $('#vJobs').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.jl = b.dataset.l; $('#vJobs').querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#jobList').innerHTML = listHTML(visibleJobs()); });
 }
 document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { setTab('inspect', {job:o.dataset.open}); return; }
@@ -820,8 +913,9 @@ async function openInspection(jobId){
   const list = (await DB.byIndex('Inspections', 'Job_ID', jobId)).filter(x => x.Tech_ID === S.tech.Tech_ID && x.Status !== 'archived')
     .sort((a, b) => String(b.Started_At).localeCompare(String(a.Started_At)));
   if (!list[0]) {
-    const rounds = (await DB.byIndex('Inspections', 'Job_ID', jobId)).map(x => x.Inspection_No).concat(S.remote.filter(x => x.Job_ID === jobId).map(x => x.Inspection_No))
-      .map(n => +String(n || '').split('-').pop() || 0);
+    const base = inspBase(j);   // นับรอบจากเลขใบตรวจของออร์เดอร์เดียวกันทั้งหมด (2 งานในออร์เดอร์เดียว = เลขไม่ชนกัน)
+    const rounds = (await DB.byIndex('Inspections', 'Tech_ID', S.tech.Tech_ID)).map(x => x.Inspection_No).concat((S.remote || []).map(x => x.Inspection_No))
+      .filter(n => String(n || '').indexOf(base) === 0).map(n => +String(n).slice(base.length) || 0);
     C.insp = newInspRow(j, Math.max(0, ...rounds) + 1);   // ยังไม่บันทึกจนกว่าจะติ๊กขั้นแรก
   } else C.insp = Object.assign({__saved:true}, list[0]);
   if (list[0]) {
@@ -858,17 +952,18 @@ function stepInner(s){
   }
   return `<p class="now-tag">▶ ทำขั้นนี้ต่อ</p>
     <div class="s-head"><span class="num">${s.n}</span><h3 class="s-title">${esc(s.title)}</h3>${s.photo ? `<span class="cam-tag">${I.cam(16)} 1 รูป</span>` : ''}</div>
-    ${illusHTML(s)}<p class="desc">${s.desc}</p>
+    <p class="desc">${s.desc}</p>
     ${s.call ? `<a class="call" href="${telHref(C.job.Phone)}">${I.phone} โทรหาลูกค้า ${esc(C.job.Phone)}</a>` : ''}
     <button class="check" type="button" data-check="${s.n}" aria-pressed="${done}" ${lk ? 'disabled' : ''}><span class="box">${I.check()}</span>
-      <span class="t">${done ? 'ทำแล้ว' : 'ติ๊กเมื่อทำเสร็จ'}${done ? `<small>${fmtDT(d.Done_At)}${lk ? '' : ' · แตะอีกครั้งเพื่อยกเลิก'}</small>` : ''}</span></button>${photo}`;
+      <span class="t">${done ? 'ทำแล้ว' : 'เสร็จสิ้น'}${done ? `<small>${fmtDT(d.Done_At)}${lk ? '' : ' · แตะอีกครั้งเพื่อยกเลิก'}</small>` : ''}</span></button>${photo}`;
 }
 function ibarHTML(){
   return `<div class="ibar"><div class="ibar-in">
       <button class="back" type="button" id="ibBack">${I.back} เลือกงาน</button>
       <div class="t"><b>${esc(C.job.Customer_Name)}</b><small>${esc(C.job.Order_No)} · ${esc(fmtDay(C.job.Appt_Date))}</small></div>
-      <button class="cnt" type="button" id="ibCnt" aria-label="ไปขั้นที่ต้องทำ"><b id="ibNum">0/12</b><small>แตะไปขั้นถัดไป</small></button>
-    </div><div class="bar"><i id="ibBar"></i></div><div class="now-line" id="ibNow"></div><div class="sync-line" id="ibSync"></div></div>`;
+      <button class="cnt" type="button" id="ibCnt" aria-label="ไปขั้นที่ต้องทำ"><small>ขั้นตอน</small><b id="ibNum">1/12</b></button>
+    </div><div class="ms-wrap"><ol class="ms" id="ibMs" aria-label="ขั้นตอนทั้งหมด 12 ขั้น">${STEPS.map(s => `<li><button type="button" data-ms="${s.n}" aria-label="ขั้น ${s.n} ${esc(s.title)}">${s.n}</button></li>`).join('')}</ol>
+      <div class="ms-ph"><span style="grid-column:1/3">ก่อนวัน</span><span style="grid-column:3/13">วันติดตั้ง</span></div></div><div class="now-line" id="ibNow"></div><div class="sync-line" id="ibSync"></div></div>`;
 }
 function renderDetail(){
   const j = C.job, mapUrl = j.Map_Link || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.Address_Text || ''));
@@ -898,6 +993,7 @@ function renderDetail(){
   $('#vInspect').innerHTML = html;
   $('#ibBack').onclick = () => { S.openJob = null; setTab('inspect', {list:true}); };
   $('#ibCnt').onclick = () => { const nx = firstIncomplete(); goTo(nx ? nx.n : null); };
+  document.querySelectorAll('#ibMs [data-ms]').forEach(b => b.onclick = () => goTo(+b.dataset.ms));
   $('#signLock').onclick = () => { const m = missing(); if (m.length) { toast(m[0].txt, 3200); goTo(m[0].n); } };
   bindPad(); refresh(); paintSync();
   const nx = firstIncomplete();
@@ -908,7 +1004,13 @@ function refresh(){
   if (!$('#ibNum')) return;
   const cur = firstIncomplete(); let c = 0;
   for (const s of STEPS) { const el = $('#step-' + s.n), ok = isComplete(s); if (ok) c++; el.classList.toggle('complete', ok); el.classList.toggle('current', !!cur && cur.n === s.n); }
-  $('#ibNum').textContent = `${c}/12`; $('#ibBar').style.width = (c / 12 * 100) + '%';
+  $('#ibNum').textContent = `${cur ? cur.n : 12}/12`;
+  document.querySelectorAll('#ibMs li').forEach((li, i) => {
+    const st = STEPS[i], ok = isComplete(st), half = !ok && !!stepRow(st.n).Done_At, prev = i ? isComplete(STEPS[i - 1]) : false;
+    li.className = (ok ? 'ok' : half ? 'half' : '') + (cur && cur.n === st.n ? ' cur' : '') + (prev ? ' line' : '');
+    const b = li.firstElementChild; b.innerHTML = ok ? I.check(13, '#fff') : String(st.n);
+    b.setAttribute('aria-current', cur && cur.n === st.n ? 'step' : 'false');
+  });
   $('#ibNow').textContent = cur ? `ถึงขั้นที่ ${cur.n}: ${cur.title}` : 'ครบ 12 ขั้นแล้ว · ให้ลูกค้าเซ็นรับงาน';
   const m = missing();
   $('#todo').innerHTML = m.slice(0, 4).map(x => `<li>${esc(x.txt)}</li>`).join('') + (m.length > 4 ? `<li>และอีก ${m.length - 4} รายการ</li>` : '');
@@ -1162,8 +1264,10 @@ function renderClosedNoLocal(){
 /* =====================================================================
    TAB 3: ตั้งค่า
    ===================================================================== */
+/* ชื่อ-นามสกุลเก็บรวมในช่อง Display_Name ("ชื่อ นามสกุล") */
+function splitName(n){ const s = String(n || '').trim().replace(/\s+/g, ' '), i = s.indexOf(' '); return i < 0 ? {first:s, last:''} : {first:s.slice(0, i), last:s.slice(i + 1)}; }
 async function renderSettings(){
-  const t = S.tech, fs = (JSON.parse(localStorage.getItem('mt_disp') || '{}').fs) || 'n';
+  const t = S.tech, fs = (JSON.parse(localStorage.getItem('mt_disp') || '{}').fs) || 'n', nm = splitName(t.Display_Name);
   const ins = await DB.byIndex('Inspections', 'Tech_ID', t.Tech_ID);
   $('#vSettings').innerHTML = `
     <h1 class="pg">ตั้งค่า</h1><p class="pg-sub">ข้อมูลของคุณในระบบช่าง</p>
@@ -1173,7 +1277,8 @@ async function renderSettings(){
         <button class="sbtn" type="button" id="stPhotoBtn">${t.Photo ? 'เปลี่ยนรูป' : 'ใส่รูปโปรไฟล์'}</button>${t.Photo ? ` <button class="sbtn" type="button" id="stPhotoDel" style="border-color:var(--line);color:var(--muted)">ลบรูป</button>` : ''}</div></div>
       <input type="file" accept="image/*" id="stPhoto" class="hidden-input">
       <div style="margin-top:18px">
-        <div class="field"><label for="stName">ชื่อที่แสดง</label><input id="stName" type="text" maxlength="60" value="${esc(t.Display_Name)}"></div>
+        <div class="field2"><div class="field"><label for="stFirst">ชื่อ</label><input id="stFirst" type="text" maxlength="40" autocomplete="given-name" value="${esc(nm.first)}"></div>
+        <div class="field"><label for="stLast">นามสกุล</label><input id="stLast" type="text" maxlength="40" autocomplete="family-name" value="${esc(nm.last)}"></div></div>
         <div class="field"><label for="stPhone">เบอร์โทร</label><input id="stPhone" type="tel" maxlength="20" value="${esc(t.Phone || '')}"></div>
         <div class="field"><label for="stUser">ชื่อผู้ใช้ (แก้ได้ที่ออฟฟิศ)</label><input id="stUser" type="text" readonly value="${esc(t.Username)}"></div>
         <button class="btn-pri" type="button" id="stSave">บันทึกข้อมูล</button><p class="msg" id="stMsg" role="status"></p>
@@ -1201,8 +1306,8 @@ async function renderSettings(){
   };
   const del = $('#stPhotoDel'); if (del) del.onclick = async () => { await saveProfile({Photo:''}); toast('ลบรูปแล้ว'); };
   $('#stSave').onclick = async () => {
-    const name = $('#stName').value.trim(), phone = $('#stPhone').value.trim();
-    if (!name) { msg('#stMsg', 'กรอกชื่อที่แสดง', 1); return; }
+    const first = $('#stFirst').value.trim(), last = $('#stLast').value.trim(), phone = $('#stPhone').value.trim(), name = (first + ' ' + last).trim();
+    if (!first) { msg('#stMsg', 'กรอกชื่อ', 1); return; }
     try { await saveProfile({Display_Name:name, Phone:phone}); msg('#stMsg', 'บันทึกแล้ว'); } catch (e) { msg('#stMsg', e.message, 1); }
   };
   $('#pwSave').onclick = async () => {
