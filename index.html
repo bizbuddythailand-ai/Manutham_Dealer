@@ -399,7 +399,7 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
    CONFIG.API_URL ว่าง = โหมดตัวอย่าง (บัญชี / งานจำลองในเครื่อง)
    ใส่ URL Apps Script ของระบบช่าง (/exec) = ใช้บัญชีและงานจริง
    ===================================================================== */
-const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxJs-GFf2EZJCW5Y7XaXJrU4HgC8p2aL4nygBillco2cbhgUpPsWW6K5_vLhRGf7W6jvg/exec', VERSION: 'TECH-1.5', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxJs-GFf2EZJCW5Y7XaXJrU4HgC8p2aL4nygBillco2cbhgUpPsWW6K5_vLhRGf7W6jvg/exec', VERSION: 'TECH-1.6', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
 
 /* ---------- SOP + วิดีโอ (ตาราง SOP_Steps / SOP_Step_Media) ---------- */
 const SOP = { SOP_ID: 'SOP-HYDROPOD', SOP_Version: '2.0' };   /* 2.0 = ตัดขั้น "ทักทายลูกค้า" เหลือ 11 ขั้น · รูปขั้น 5–11 */
@@ -541,7 +541,8 @@ const GasAPI = {
   passwordChange(t, o, n){ return this.call('tech.passwordChange', {token:t, old:o, new:n}); },
   logout(t){ return this.call('tech.logout', {token:t}); },
   inspUpload(t, d){ return this.call('insp.upload', Object.assign({token:t}, d)); },
-  inspSave(t, d){ return this.call('insp.save', Object.assign({token:t}, d)); }
+  inspSave(t, d){ return this.call('insp.save', Object.assign({token:t}, d)); },
+  inspMedia(t, d){ return this.call('insp.media', Object.assign({token:t}, d)); }
 };
 
 const DemoAPI = (() => {
@@ -745,8 +746,9 @@ function jobCard(j, mode){
   const st = jobState(j), sm = S.summ.get(j.Job_ID), dd = dayDiff(j.Appt_Date), d = parseYmd(j.Appt_Date);
   const dt = d ? `<div class="dt${dd === 0 ? ' today' : ''}"><b>${d.getDate()}</b><small>${TH_MO[d.getMonth()]}</small></div>` : `<div class="dt none"><b>ยังไม่<br>นัด</b></div>`;
   const when = dd === 0 ? 'วันนี้' : dd === 1 ? 'พรุ่งนี้' : dd != null && dd > 1 ? `อีก ${dd} วัน` : dd != null ? `${-dd} วันที่แล้ว` : 'รอนัดวัน';
-  const done = sm ? sm.done : (st === 'done' ? N : 0);
-  const progTxt = st === 'done' ? `ครบ ${N} ขั้น` : st === 'doing' ? `ทำแล้ว ${done}/${N} · ต่อไป ขั้น ${sm.next ? sm.next.n : N}` : 'ยังไม่เริ่ม';
+  /* ใบตรวจที่ยังไม่มีในเครื่องนี้ (ทำจากเครื่องอื่น / ล้างข้อมูลเบราว์เซอร์) → ใช้จำนวนขั้นจากระบบ */
+  const rm = remoteOf(j.Job_ID), done = sm ? sm.done : st === 'done' ? N : Math.min(N, +(rm && rm.Steps_Done) || 0), nextN = sm && sm.next ? sm.next.n : Math.min(N, done + 1);
+  const progTxt = st === 'done' ? `ครบ ${N} ขั้น` : st === 'doing' ? `ทำแล้ว ${done}/${N} · ต่อไป ขั้น ${nextN}` : 'ยังไม่เริ่ม';
   return `<article class="job s-${st}">
     <button class="job-main" type="button" data-open="${esc(j.Job_ID)}" aria-label="เปิดใบตรวจงาน ${esc(j.Customer_Name)}">
       ${dt}
@@ -754,7 +756,7 @@ function jobCard(j, mode){
         <div class="nm">${esc(j.Customer_Name)}</div>
         <div class="ln">${esc(j.District ? 'อ.' + j.District + ' · ' : '')}จ.${esc(j.Province)} · ${esc(when)}</div>
         <div class="row"><span class="badge b-${st}">${STATE_TXT[st]}</span><span class="ln">${esc(j.Work_Type)} · ${esc(j.Sqm)} ตร.ม.</span></div>
-        ${mode === 'list' ? `<div class="prog"><i style="width:${done / 12 * 100}%;background:${STATE_COLOR[st]}"></i></div><div class="ln" style="margin-top:4px">${esc(progTxt)}</div>` : ''}
+        ${mode === 'list' ? `<div class="prog"><i style="width:${done / N * 100}%;background:${STATE_COLOR[st]}"></i></div><div class="ln" style="margin-top:4px">${esc(progTxt)}</div>` : ''}
       </div>
     </button>
     ${mode === 'all' ? `<details class="job-more"><summary style="cursor:pointer;color:var(--navy);font-weight:700;padding:2px 0 8px">รายละเอียดงาน</summary>
@@ -934,7 +936,10 @@ async function openInspection(jobId){
     const base = inspBase(j);   // นับรอบจากเลขใบตรวจของออร์เดอร์เดียวกันทั้งหมด (2 งานในออร์เดอร์เดียว = เลขไม่ชนกัน)
     const rounds = (await DB.byIndex('Inspections', 'Tech_ID', S.tech.Tech_ID)).map(x => x.Inspection_No).concat((S.remote || []).map(x => x.Inspection_No))
       .filter(n => String(n || '').indexOf(base) === 0).map(n => +String(n).slice(base.length) || 0);
-    C.insp = newInspRow(j, Math.max(0, ...rounds) + 1);   // ยังไม่บันทึกจนกว่าจะติ๊กขั้นแรก
+    const rd = (S.remote || []).filter(x => x.Job_ID === jobId && x.Mine && x.Status === 'draft' && x.Steps)
+      .sort((a, b) => String(b.Inspection_No).localeCompare(String(a.Inspection_No)))[0];
+    if (rd && await resumeRemote(j, rd)) { list[0] = C.insp; }
+    else C.insp = newInspRow(j, Math.max(0, ...rounds) + 1);   // ยังไม่บันทึกจนกว่าจะติ๊กขั้นแรก
   } else C.insp = Object.assign({__saved:true}, list[0]);
   if (list[0]) {
     (await DB.byIndex('Inspection_Steps', 'Inspection_ID', C.insp.Inspection_ID)).forEach(r => C.steps.set(r.Step_No, r));
@@ -945,6 +950,29 @@ async function openInspection(jobId){
   renderDetail();
 }
 
+/* ใบตรวจที่ทำค้างไว้จากเครื่องอื่น / เบราว์เซอร์อื่น (เช่น เปิดจาก LINE แล้วมาเปิดใน Safari) → ดึงขั้นที่ทำแล้ว + รูปจากระบบมาทำต่อ ไม่เริ่มใบใหม่ */
+async function resumeRemote(j, rd){
+  try {
+    const ins = Object.assign(newInspRow(j, 1), {Inspection_No: rd.Inspection_No, Started_At: rd.Started_At || nowIso(), Sync_Status: 'synced'});
+    await DB.put('Inspections', ins);
+    for (const n of Object.keys(rd.Steps || {})) if (+n >= 1 && +n <= N)
+      await DB.put('Inspection_Steps', {Inspection_ID: ins.Inspection_ID, Step_No: +n, Done_At: rd.Steps[n], Photo_Media_ID: null, Updated_At: nowIso()});
+    let miss = 0;
+    for (const n of rd.Photos || []) {
+      try {
+        const r = await API.inspMedia(S.token, {no: rd.Inspection_No, step: n});
+        const bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const blob = new Blob([u8], {type: 'image/jpeg'}), id = rid('MED');
+        await DB.put('Inspection_Media', {Media_ID: id, Inspection_ID: ins.Inspection_ID, Step_No: n, Kind: 'photo', Mime: blob.type, Bytes: blob.size, Created_At: nowIso(), Blob: blob, File_URL: r.url, Drive_File_ID: null, Uploaded_At: nowIso()});
+        const row = (await DB.byIndex('Inspection_Steps', 'Inspection_ID', ins.Inspection_ID)).find(x => x.Step_No === n);
+        if (row) await DB.put('Inspection_Steps', Object.assign(row, {Photo_Media_ID: id}));
+      } catch (e) { miss++; }
+    }
+    C.insp = Object.assign({__saved: true}, ins);
+    toast(miss ? `ดึงใบงานที่ทำค้างไว้แล้ว · รูป ${miss} ขั้นโหลดไม่ได้ ถ่ายใหม่ได้` : 'ดึงใบงานที่ทำค้างไว้จากระบบแล้ว ทำต่อได้เลย', 3500);
+    return true;
+  } catch (e) { console.warn('resumeRemote', e); return false; }
+}
 function videoStrip(list, label){
   if (!list.length) return '';
   return `<div class="vids"><div class="vids-h">${I.film} ${esc(label)} · ${list.length} คลิป</div><div class="vstrip">${list.map(v => `
