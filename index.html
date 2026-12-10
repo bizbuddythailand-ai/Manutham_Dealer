@@ -168,7 +168,7 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
 .ibar .cnt small{display:block;color:var(--muted);font-size:calc(12.5px * var(--fz))}
 .ibar .bar{max-width:620px;margin:8px auto 0;height:6px;background:#eef1f4}
 .ibar .bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .35s}
-/* milestone 12 ขั้น: เขียว = เสร็จ · ส้มทึบ = ขั้นปัจจุบัน · ขอบส้ม = ติ๊กแล้วแต่ยังไม่มีรูป · เทา = ยังไม่ถึง */
+/* milestone ทุกขั้น: เขียว = เสร็จ · ส้มทึบ = ขั้นปัจจุบัน · ขอบส้ม = ติ๊กแล้วแต่ยังไม่มีรูป · เทา = ยังไม่ถึง */
 .ms-wrap{max-width:620px;margin:10px auto 0;padding:0 10px}
 .ms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(12,1fr)}
 .ms li{display:flex;justify-content:center;position:relative}
@@ -399,25 +399,25 @@ h1.pg{font-size:calc(26px * var(--fz));margin:18px 0 2px;line-height:1.3}
    CONFIG.API_URL ว่าง = โหมดตัวอย่าง (บัญชี / งานจำลองในเครื่อง)
    ใส่ URL Apps Script ของระบบช่าง (/exec) = ใช้บัญชีและงานจริง
    ===================================================================== */
-const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxJs-GFf2EZJCW5Y7XaXJrU4HgC8p2aL4nygBillco2cbhgUpPsWW6K5_vLhRGf7W6jvg/exec', VERSION: 'TECH-1.4', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
+const CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbxJs-GFf2EZJCW5Y7XaXJrU4HgC8p2aL4nygBillco2cbhgUpPsWW6K5_vLhRGf7W6jvg/exec', VERSION: 'TECH-1.5', MIN_PW: 6, SESSION_DAYS: 30 };   /* API_URL = ลิงก์ Web app ของสคริปต์ระบบช่าง (ลงท้าย /exec) */
 
 /* ---------- SOP + วิดีโอ (ตาราง SOP_Steps / SOP_Step_Media) ---------- */
-const SOP = { SOP_ID: 'SOP-HYDROPOD', SOP_Version: '1.1' };
+const SOP = { SOP_ID: 'SOP-HYDROPOD', SOP_Version: '2.0' };   /* 2.0 = ตัดขั้น "ทักทายลูกค้า" เหลือ 11 ขั้น · รูปขั้น 5–11 */
 const STEPS = [
   {n:1,  phase:'pre', title:'โทรนัดวันกับลูกค้า', call:true, desc:'แจ้งลูกค้า: ถ้าเลื่อน <strong>ต้องแจ้งล่วงหน้า 2–3 วัน</strong> · บอกวิธีเตรียมพื้นที่', img:''},
   {n:2,  phase:'pre', title:'โทรคอนเฟิร์ม ก่อนวันติดตั้ง 1 วัน', call:true, desc:'ย้ำวัน เวลา และการเตรียมพื้นที่', img:''},
   {n:3,  phase:'day', title:'โทรแจ้งลูกค้าว่าถึงแล้ว', call:true, desc:'โทรก่อนเข้าพื้นที่', img:''},
-  {n:4,  phase:'day', title:'ทักทายลูกค้า', desc:'สวัสดี แนะนำตัว', img:''},
-  {n:5,  phase:'day', title:'ให้ลูกค้าพาไปที่พื้นที่', desc:'ดูจุดที่จะตั้งบ่อ', img:''},
-  {n:6,  phase:'day', title:'ปักศูนย์กลาง และตีวง', photo:true, desc:'กำหนดจุดตั้งบ่อ', shot:'ให้เห็นหมุดกลางและเส้นวง', img:''},
-  {n:7,  phase:'day', title:'ประกอบบ่อ (แผ่น)', photo:true, desc:'ประกอบแผ่นตามลำดับ <strong>1 → 2 → 3 → 4</strong>', shot:'ให้เห็นผนังบ่อที่ประกอบครบรอบ', imgs:['','','','']},
-  {n:8,  phase:'day', title:'ใส่น็อต', photo:true, desc:'<strong>หัวน็อตอยู่ในบ่อ</strong> · ปลายแหลมชี้ออกด้านนอก', shot:'ถ่ายด้านในบ่อ ให้เห็นหัวน็อต', img:''},
-  {n:9,  phase:'day', title:'ปู Geo Hextile', photo:true, desc:'ปูรองพื้นบ่อ', shot:'ให้เห็น Geo Hextile ทั้งพื้น', img:''},
-  {n:10, phase:'day', title:'ตัดขอบ', photo:true, desc:'เอาขอบมาไว้ที่น็อต', shot:'ให้เห็นขอบที่เก็บไว้ที่น็อต', img:''},
-  {n:11, phase:'day', title:'ปูผ้าปูบ่อ', photo:true, desc:'วางผ้าไว้ตรงกลาง แล้ว<strong>ค่อย ๆ คลี่ออก</strong>', shot:'ให้เห็นผ้าที่คลี่ทั่วบ่อ', img:''},
-  {n:12, phase:'day', title:'จับจีบ ให้ผ้าเข้ามุม', photo:true, desc:'จับจีบ แล้วทำให้ผ้าปูบ่อเข้ามุม', shot:'ให้เห็นจีบและมุมผ้า', img:''}
+  {n:4,  phase:'day', title:'ให้ลูกค้าพาไปที่พื้นที่', desc:'ดูจุดที่จะตั้งบ่อ', img:''},
+  {n:5,  phase:'day', title:'ปักศูนย์กลาง และตีวง', photo:true, desc:'กำหนดจุดตั้งบ่อ', shot:'ให้เห็นหมุดกลางและเส้นวง', img:''},
+  {n:6,  phase:'day', title:'ประกอบบ่อ (แผ่น)', photo:true, desc:'ประกอบแผ่นตามลำดับ <strong>1 → 2 → 3 → 4</strong>', shot:'ให้เห็นผนังบ่อที่ประกอบครบรอบ', imgs:['','','','']},
+  {n:7,  phase:'day', title:'ใส่น็อต', photo:true, desc:'<strong>หัวน็อตอยู่ในบ่อ</strong> · ปลายแหลมชี้ออกด้านนอก', shot:'ถ่ายด้านในบ่อ ให้เห็นหัวน็อต', img:''},
+  {n:8,  phase:'day', title:'ปู Geo Hextile', photo:true, desc:'ปูรองพื้นบ่อ', shot:'ให้เห็น Geo Hextile ทั้งพื้น', img:''},
+  {n:9,  phase:'day', title:'ตัดขอบ', photo:true, desc:'เอาขอบมาไว้ที่น็อต', shot:'ให้เห็นขอบที่เก็บไว้ที่น็อต', img:''},
+  {n:10, phase:'day', title:'ปูผ้าปูบ่อ', photo:true, desc:'วางผ้าไว้ตรงกลาง แล้ว<strong>ค่อย ๆ คลี่ออก</strong>', shot:'ให้เห็นผ้าที่คลี่ทั่วบ่อ', img:''},
+  {n:11, phase:'day', title:'จับจีบ ให้ผ้าเข้ามุม', photo:true, desc:'จับจีบ แล้วทำให้ผ้าปูบ่อเข้ามุม', shot:'ให้เห็นจีบและมุมผ้า', img:''}
 ];
 const PHASES = {pre:'ก่อนวันติดตั้ง', day:'วันติดตั้ง'};
+const N = STEPS.length, N_PRE = STEPS.filter(s => s.phase === 'pre').length;
 const VIDEOS_OFF = [
   {step:7,  id:'1fyW7zJYwwHg-3riLByHfvl9O59jyd4oI', cap:'ยกแผ่นต่อกันทีละแผ่น', sec:16},
   {step:7,  id:'16B1YT-wLGbOriSf9GwzkkpryZ8zHN7wA', cap:'จัดรอยต่อแผ่นให้ตรง', sec:17},
@@ -711,6 +711,7 @@ async function doLogin(){
 async function afterLogin(fresh){
   showApp();
   if (DEMO && fresh) await seedDemo();
+  await migrateSop();
   await loadJobs();
   S.openJob = (await DB.get('openJob:' + S.tech.Tech_ID)) || null;
   S.cal = null; S.jl = 'all'; S.calSel = calMap(visibleJobs()).has(todayYmd()) ? todayYmd() : null;
@@ -744,8 +745,8 @@ function jobCard(j, mode){
   const st = jobState(j), sm = S.summ.get(j.Job_ID), dd = dayDiff(j.Appt_Date), d = parseYmd(j.Appt_Date);
   const dt = d ? `<div class="dt${dd === 0 ? ' today' : ''}"><b>${d.getDate()}</b><small>${TH_MO[d.getMonth()]}</small></div>` : `<div class="dt none"><b>ยังไม่<br>นัด</b></div>`;
   const when = dd === 0 ? 'วันนี้' : dd === 1 ? 'พรุ่งนี้' : dd != null && dd > 1 ? `อีก ${dd} วัน` : dd != null ? `${-dd} วันที่แล้ว` : 'รอนัดวัน';
-  const done = sm ? sm.done : (st === 'done' ? 12 : 0);
-  const progTxt = st === 'done' ? 'ครบ 12 ขั้น' : st === 'doing' ? `ทำแล้ว ${done}/12 · ต่อไป ขั้น ${sm.next ? sm.next.n : 12}` : 'ยังไม่เริ่ม';
+  const done = sm ? sm.done : (st === 'done' ? N : 0);
+  const progTxt = st === 'done' ? `ครบ ${N} ขั้น` : st === 'doing' ? `ทำแล้ว ${done}/${N} · ต่อไป ขั้น ${sm.next ? sm.next.n : N}` : 'ยังไม่เริ่ม';
   return `<article class="job s-${st}">
     <button class="job-main" type="button" data-open="${esc(j.Job_ID)}" aria-label="เปิดใบตรวจงาน ${esc(j.Customer_Name)}">
       ${dt}
@@ -847,10 +848,13 @@ document.addEventListener('click', e => {
 
 /* ---------- TAB 2: รายการ + filter ---------- */
 function defaultFilter(){ const js = visibleJobs(); return js.some(j => jobState(j) === 'doing') ? 'doing' : 'todo'; }
-function renderInspectList(){
+function renderInspectList(picked){
   S.openJob = null; DB.set('openJob:' + S.tech.Tech_ID, null);
   const js = visibleJobs(), cnt = {todo:0, doing:0, done:0}; js.forEach(j => cnt[jobState(j)]++);
-  const f = S.filter || defaultFilter(); S.filter = f;
+  let f = S.filter || defaultFilter();
+  /* สถานะที่เลือกค้างไว้ไม่มีงานแล้ว (เช่น งานเพิ่งเปลี่ยนจาก ยังไม่ได้ทำ → กำลังทำ) = ย้ายไปสถานะที่มีงานเอง · ยกเว้นผู้ใช้เพิ่งกดชิปนั้นเอง */
+  if (!picked && !cnt[f]) f = ['doing', 'todo', 'done'].find(k => cnt[k]) || f;
+  S.filter = f;
   const list = js.filter(j => jobState(j) === f).sort((a, b) => f === 'done'
     ? String(b.Appt_Date || '').localeCompare(String(a.Appt_Date || ''))
     : String(a.Appt_Date || '9999').localeCompare(String(b.Appt_Date || '9999')));
@@ -865,14 +869,28 @@ function renderInspectList(){
     </div>
     ${list.length ? list.map(j => jobCard(j, 'list')).join('') : `<div class="empty card"><b>${emptyTxt}</b>ลองกดสถานะอื่นด้านบน</div>`}
   </div>`;
-  $('#vInspect').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; renderInspectList(); });
+  $('#vInspect').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; renderInspectList(true); });
 }
 
 /* =====================================================================
-   TAB 2: ใบตรวจงานของงานที่เลือก (SOP 12 ขั้น)
+   TAB 2: ใบตรวจงานของงานที่เลือก (SOP ตาม STEPS)
    ===================================================================== */
 const C = { job:null, insp:null, steps:new Map(), media:new Map(), urls:new Map(), strokes:[], cur:null, previews:[] };
 const inspBase = j => 'INS-' + String(j.Order_No || '').replace(/^[A-Za-z]+-/, '') + '-';
+/* ใบตรวจในเครื่องที่ทำด้วย SOP เดิม 12 ขั้น (ยังไม่เซ็น) → ตัดขั้น 4 "ทักทายลูกค้า" แล้วเลื่อนขั้น 5–12 เป็น 4–11 (รูปเลื่อนตาม) */
+async function migrateSop(){
+  try {
+    for (const ins of await DB.byIndex('Inspections', 'Tech_ID', S.tech.Tech_ID)) {
+      if (ins.SOP_Version === SOP.SOP_Version || ins.Status === 'signed') continue;
+      const steps = (await DB.byIndex('Inspection_Steps', 'Inspection_ID', ins.Inspection_ID)).sort((a, b) => a.Step_No - b.Step_No);
+      for (const r of steps) await DB.del('Inspection_Steps', [ins.Inspection_ID, r.Step_No]);
+      for (const r of steps) if (r.Step_No !== 4 && r.Step_No <= 12) await DB.put('Inspection_Steps', Object.assign({}, r, {Step_No: r.Step_No > 4 ? r.Step_No - 1 : r.Step_No}));
+      for (const m of await DB.byIndex('Inspection_Media', 'Inspection_ID', ins.Inspection_ID))
+        if (m.Kind === 'photo' && m.Step_No > 4) await DB.put('Inspection_Media', Object.assign(m, {Step_No: m.Step_No - 1, File_URL: null, Drive_File_ID: null}));
+      await DB.put('Inspections', Object.assign(ins, {SOP_Version: SOP.SOP_Version, Sync_Status: 'pending', Updated_At: nowIso()}));
+    }
+  } catch (e) { console.warn('migrateSop', e); }
+}
 function newInspRow(j, round){
   return {Inspection_ID: rid('INSP'), Inspection_No: inspBase(j) + (round || 1), Job_ID:j.Job_ID, Order_No:j.Order_No, Tech_ID:S.tech.Tech_ID, Tech_Name:S.tech.Display_Name,
     SOP_ID:SOP.SOP_ID, SOP_Version:SOP.SOP_Version, Status:'draft', Started_At:nowIso(), Signed_At:null, Signer_Name:null,
@@ -961,9 +979,9 @@ function ibarHTML(){
   return `<div class="ibar"><div class="ibar-in">
       <button class="back" type="button" id="ibBack">${I.back} เลือกงาน</button>
       <div class="t"><b>${esc(C.job.Customer_Name)}</b><small>${esc(C.job.Order_No)} · ${esc(fmtDay(C.job.Appt_Date))}</small></div>
-      <button class="cnt" type="button" id="ibCnt" aria-label="ไปขั้นที่ต้องทำ"><small>ขั้นตอน</small><b id="ibNum">1/12</b></button>
-    </div><div class="ms-wrap"><ol class="ms" id="ibMs" aria-label="ขั้นตอนทั้งหมด 12 ขั้น">${STEPS.map(s => `<li><button type="button" data-ms="${s.n}" aria-label="ขั้น ${s.n} ${esc(s.title)}">${s.n}</button></li>`).join('')}</ol>
-      <div class="ms-ph"><span style="grid-column:1/3">ก่อนวัน</span><span style="grid-column:3/13">วันติดตั้ง</span></div></div><div class="now-line" id="ibNow"></div><div class="sync-line" id="ibSync"></div></div>`;
+      <button class="cnt" type="button" id="ibCnt" aria-label="ไปขั้นที่ต้องทำ"><small>ขั้นตอน</small><b id="ibNum">1/${N}</b></button>
+    </div><div class="ms-wrap"><ol class="ms" id="ibMs" style="grid-template-columns:repeat(${N},1fr)" aria-label="ขั้นตอนทั้งหมด ${N} ขั้น">${STEPS.map(s => `<li><button type="button" data-ms="${s.n}" aria-label="ขั้น ${s.n} ${esc(s.title)}">${s.n}</button></li>`).join('')}</ol>
+      <div class="ms-ph" style="grid-template-columns:repeat(${N},1fr)"><span style="grid-column:1/${N_PRE + 1}">ก่อนวัน</span><span style="grid-column:${N_PRE + 1}/${N + 1}">วันติดตั้ง</span></div></div><div class="now-line" id="ibNow"></div><div class="sync-line" id="ibSync"></div></div>`;
 }
 function renderDetail(){
   const j = C.job, mapUrl = j.Map_Link || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(j.Address_Text || ''));
@@ -1004,19 +1022,19 @@ function refresh(){
   if (!$('#ibNum')) return;
   const cur = firstIncomplete(); let c = 0;
   for (const s of STEPS) { const el = $('#step-' + s.n), ok = isComplete(s); if (ok) c++; el.classList.toggle('complete', ok); el.classList.toggle('current', !!cur && cur.n === s.n); }
-  $('#ibNum').textContent = `${cur ? cur.n : 12}/12`;
+  $('#ibNum').textContent = `${cur ? cur.n : N}/${N}`;
   document.querySelectorAll('#ibMs li').forEach((li, i) => {
     const st = STEPS[i], ok = isComplete(st), half = !ok && !!stepRow(st.n).Done_At, prev = i ? isComplete(STEPS[i - 1]) : false;
     li.className = (ok ? 'ok' : half ? 'half' : '') + (cur && cur.n === st.n ? ' cur' : '') + (prev ? ' line' : '');
     const b = li.firstElementChild; b.innerHTML = ok ? I.check(13, '#fff') : String(st.n);
     b.setAttribute('aria-current', cur && cur.n === st.n ? 'step' : 'false');
   });
-  $('#ibNow').textContent = cur ? `ถึงขั้นที่ ${cur.n}: ${cur.title}` : 'ครบ 12 ขั้นแล้ว · ให้ลูกค้าเซ็นรับงาน';
+  $('#ibNow').textContent = cur ? `ถึงขั้นที่ ${cur.n}: ${cur.title}` : `ครบ ${N} ขั้นแล้ว · ให้ลูกค้าเซ็นรับงาน`;
   const m = missing();
   $('#todo').innerHTML = m.slice(0, 4).map(x => `<li>${esc(x.txt)}</li>`).join('') + (m.length > 4 ? `<li>และอีก ${m.length - 4} รายการ</li>` : '');
   $('#todo').style.display = m.length ? '' : 'none';
   $('#signLock').style.display = m.length ? '' : 'none';
-  $('#lockTxt').textContent = m.length ? `ทำให้ครบ 12 ขั้นก่อน (เหลือ ${m.length} รายการ)` : '';
+  $('#lockTxt').textContent = m.length ? `ทำให้ครบ ${N} ขั้นก่อน (เหลือ ${m.length} รายการ)` : '';
   $('#submitBox').classList.toggle('ready', !m.length);
   syncPad();
 }
